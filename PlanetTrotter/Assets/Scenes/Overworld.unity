@@ -4858,6 +4858,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMovement
   movespeed: 5
+  playerSprite: {fileID: 1735755123}
+  rotateSpeed: 720
 --- !u!114 &1418437890
 MonoBehaviour:
   m_ObjectHideFlags: 0
