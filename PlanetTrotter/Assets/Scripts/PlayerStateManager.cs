@@ -196,6 +196,23 @@ public class PlayerStateManager : MonoBehaviour
         data.suitIntegrity = savedSuitIntegrity;
         data.timeOfDay = savedTimeOfDay;
 
+        InventorySystem inventorySystem = GetComponent<InventorySystem>();
+
+        data.inventory = inventorySystem.GetInventoryData();
+
+        InventoryItem equippedItem = inventorySystem.GetEquippedItem();
+        InventoryItem equippedNutrient = inventorySystem.GetEquippedNutrient();
+
+        if (equippedItem != null)
+        {
+            data.equippedItem = equippedItem.itemType;
+        }
+
+        if (equippedNutrient != null)
+        {
+            data.equippedNutrient = equippedNutrient.itemType;
+        }
+
         ResourceSpawner resourceSpawner = FindAnyObjectByType<ResourceSpawner>();
 
         if (resourceSpawner != null)
@@ -272,6 +289,8 @@ public class PlayerStateManager : MonoBehaviour
         pendingLoad = null;
         restoreAfterSceneChange = false;
         hasSavedState = false;
+
+        GetComponent<InventorySystem>().ResetInventory();
     }
 
     private IEnumerator RestoreAfterSceneStart()
@@ -290,6 +309,13 @@ public class PlayerStateManager : MonoBehaviour
         hasSavedState = true;
 
         RestorePlayerState();
+
+        InventorySystem inventorySystem = GetComponent<InventorySystem>();
+
+        inventorySystem.RestoreInventoryData(pendingLoad.inventory);
+
+        inventorySystem.SetEquippedItem(pendingLoad.equippedItem);
+        inventorySystem.SetEquippedNutrient(pendingLoad.equippedNutrient);
 
         ResourceSpawner resourceSpawner = FindAnyObjectByType<ResourceSpawner>();
 

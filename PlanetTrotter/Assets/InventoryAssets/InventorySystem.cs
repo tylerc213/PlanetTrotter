@@ -1,4 +1,5 @@
 using UnityEngine;
+using System.Collections.Generic;
 
 public class InventorySystem : MonoBehaviour
 {
@@ -8,6 +9,9 @@ public class InventorySystem : MonoBehaviour
 
     // Stores the item in each inventory slot
     private InventoryItem[] slots = new InventoryItem[SlotCount];
+
+    private InventoryItem equippedItem;
+    private InventoryItem equippedNutrient;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -19,22 +23,6 @@ public class InventorySystem : MonoBehaviour
     void Update()
     {
         
-    }
-
-    void Awake()
-    {
-        InitializeStartingInventory();
-    }
-
-    // Populate the inventory with sample resources
-    void InitializeStartingInventory()
-    {
-        slots[0] = new InventoryItem(InventoryItemType.Resource1);
-        slots[1] = new InventoryItem(InventoryItemType.Resource1);
-        slots[2] = new InventoryItem(InventoryItemType.Resource2);
-        slots[5] = new InventoryItem(InventoryItemType.Ice);
-        slots[6] = new InventoryItem(InventoryItemType.Resource2);
-        slots[7] = new InventoryItem(InventoryItemType.Ice);
     }
 
     // Retrieve the item in a particular slot
@@ -71,5 +59,139 @@ public class InventorySystem : MonoBehaviour
     private bool IsValidSlot(int slotIndex)
     {
         return slotIndex >= 0 && slotIndex < SlotCount;
+    }
+
+    public void AddItem(InventoryItemType itemType, int amount)
+    {
+        if (itemType == InventoryItemType.None || amount <= 0)
+        {
+            return;
+        }
+
+        for (int i = 0; i < slots.Length; i++)
+        {
+            if (slots[i] != null && slots[i].itemType == itemType)
+            {
+                slots[i].quantity += amount;
+                return;
+            }
+        }
+
+        for (int i = 0; i < slots.Length; i++)
+        {
+            if (slots[i] == null)
+            {
+                slots[i] = new InventoryItem(itemType, amount);
+                return;
+            }
+        }
+
+        Debug.Log("Inventory is full. Could not add " + amount + " " + itemType + ".");
+    }
+
+    public void ClearInventory()
+    {
+        slots = new InventoryItem[SlotCount];
+    }
+
+    public void ResetInventory()
+    {
+        ClearInventory();
+
+        SetEquippedItem(InventoryItemType.None);
+        SetEquippedNutrient(InventoryItemType.None);
+    }
+
+    public List<InventorySaveData> GetInventoryData()
+    {
+        List<InventorySaveData> inventoryData = new List<InventorySaveData>();
+
+        for (int i = 0; i < slots.Length; i++)
+        {
+            if (slots[i] != null)
+            {
+                InventorySaveData itemData = new InventorySaveData();
+
+                itemData.slotIndex = i;
+                itemData.itemType = slots[i].itemType;
+                itemData.quantity = slots[i].quantity;
+
+                inventoryData.Add(itemData);
+            }
+        }
+
+        return inventoryData;
+    }
+
+    public void RestoreInventoryData(List<InventorySaveData> inventoryData)
+    {
+        ClearInventory();
+
+        if (inventoryData == null)
+        {
+            return;
+        }
+
+        foreach (InventorySaveData itemData in inventoryData)
+        {
+            if (!IsValidSlot(itemData.slotIndex))
+            {
+                continue;
+            }
+
+            if (itemData.itemType == InventoryItemType.None || itemData.quantity <= 0)
+            {
+                continue;
+            }
+
+            slots[itemData.slotIndex] = new InventoryItem(itemData.itemType, itemData.quantity);
+        }
+    }
+
+    public InventoryItem GetEquippedItem()
+    {
+        return equippedItem;
+    }
+
+    public void SetEquippedItem(InventoryItemType itemType)
+    {
+        if (itemType == InventoryItemType.None)
+        {
+            equippedItem = null;
+            return;
+        }
+
+        equippedItem = new InventoryItem(itemType, 1);
+    }
+
+    public InventoryItem GetEquippedNutrient()
+    {
+        return equippedNutrient;
+    }
+
+    public void SetEquippedNutrient(InventoryItemType itemType)
+    {
+        if (itemType == InventoryItemType.None)
+        {
+            equippedNutrient = null;
+            return;
+        }
+
+        equippedNutrient = new InventoryItem(itemType, 1);
+    }
+
+    public int GetItemQuantity(InventoryItemType itemType)
+    {
+        int totalQuantity = 0;
+
+        for (int i = 0; i < slots.Length; i++)
+        {
+            if (slots[i] != null && slots[i].itemType == itemType)
+            {
+                totalQuantity += slots[i].quantity;
+            }
+        }
+
+        return totalQuantity;
     }
 }
