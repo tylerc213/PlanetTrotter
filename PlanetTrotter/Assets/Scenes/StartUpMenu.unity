@@ -1702,6 +1702,7 @@ GameObject:
   - component: {fileID: 2100744469}
   - component: {fileID: 2100744470}
   - component: {fileID: 2100744471}
+  - component: {fileID: 2100744472}
   m_Layer: 0
   m_Name: GameSystems
   m_TagString: Untagged
@@ -1725,6 +1726,9 @@ MonoBehaviour:
   savedRotation: {x: 0, y: 0, z: 0, w: 0}
   savedOxygen: 0
   savedIsInBase: 0
+  savedHealth: 0
+  savedSuitIntegrity: 0
+  savedTimeOfDay: 0
   hasSavedState: 0
   restoreAfterSceneChange: 0
 --- !u!4 &2100744468
@@ -1800,6 +1804,18 @@ MonoBehaviour:
   cycleDurationMinutes: 24
   timeOfDay: 12
   isDayTime: 0
+--- !u!114 &2100744472
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2100744466}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9bc7365a787bb074781148b07a800964, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::InventorySystem
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

@@ -5,6 +5,9 @@ public class InventoryUI : MonoBehaviour
 
     public InventorySlotUI[] inventorySlots;
 
+    public InventorySlotUI equippedItemSlot;
+    public InventorySlotUI nutrientSlot;
+
     private InventorySystem inventorySystem;
 
     private int selectedSlot = -1;
@@ -12,13 +15,16 @@ public class InventoryUI : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        inventorySystem = GetComponent<InventorySystem>();
+        inventorySystem = PlayerStateManager.Instance.GetComponent<InventorySystem>();
 
         for (int i = 0; i < inventorySlots.Length; i++)
         {
             inventorySlots[i].slotIndex = i;
             inventorySlots[i].Initialize(inventorySystem, this);
         }
+
+        equippedItemSlot.Initialize(inventorySystem, this);
+        nutrientSlot.Initialize(inventorySystem, this);
     }
 
     // Update is called once per frame
@@ -68,5 +74,8 @@ public class InventoryUI : MonoBehaviour
         {
             slot.RefreshDisplay();
         }
+
+        equippedItemSlot.RefreshDisplay();
+        nutrientSlot.RefreshDisplay();
     }
 }
