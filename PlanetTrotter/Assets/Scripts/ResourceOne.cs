@@ -6,14 +6,6 @@ public class ResourceOne : MonoBehaviour, Interactable
     [Header("Mining Settings")]
     public float integrityCost = 5f;
 
-    private SuitIntegrity suitIntegrity;
-
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        suitIntegrity = FindAnyObjectByType<SuitIntegrity>();
-    }
-
     // Update is called once per frame
     void Update()
     {
@@ -22,14 +14,26 @@ public class ResourceOne : MonoBehaviour, Interactable
 
     public void Interact()
     {
+        SuitIntegrity suitIntegrity = FindAnyObjectByType<SuitIntegrity>();
+
         if (suitIntegrity == null)
         {
             return;
         }
 
-        suitIntegrity.currentIntegrity -= integrityCost;
-        suitIntegrity.currentIntegrity = Mathf.Clamp(suitIntegrity.currentIntegrity, 0f, suitIntegrity.maxIntegrity);
+        InventorySystem inventorySystem = PlayerStateManager.Instance.GetComponent<InventorySystem>();
 
-        Destroy(gameObject);
+        InventoryItem equippedItem = inventorySystem.GetEquippedItem();
+
+        if (equippedItem == null || (equippedItem.itemType != InventoryItemType.Omnidrill1 && equippedItem.itemType != InventoryItemType.Omnidrill2))
+        {
+            suitIntegrity.currentIntegrity -= integrityCost;
+            suitIntegrity.currentIntegrity = Mathf.Clamp(suitIntegrity.currentIntegrity, 0f, suitIntegrity.maxIntegrity);
+        }
+
+        inventorySystem.AddItem(InventoryItemType.Resource1, 1);
+
+        PlayerStateManager.Instance.GetComponent<ResourceSpawner>().RemoveResource(gameObject);
+
     }
 }
