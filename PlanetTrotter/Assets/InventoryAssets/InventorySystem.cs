@@ -194,4 +194,34 @@ public class InventorySystem : MonoBehaviour
 
         return totalQuantity;
     }
+
+    public void RemoveItem(InventoryItemType itemType, int amount)
+    {
+        if (amount <= 0 || GetItemQuantity(itemType) < amount)
+        {
+            return;
+        }
+
+        for (int i = 0; i < slots.Length; i++)
+        {
+            if (slots[i] != null && slots[i].itemType == itemType)
+            {
+                if (slots[i].quantity > amount)
+                {
+                    slots[i].quantity -= amount;
+                    return;
+                }
+                else
+                {
+                    amount -= slots[i].quantity;
+                    slots[i] = null;
+                }
+
+                if (amount == 0)
+                {
+                    return;
+                }
+            }
+        }
+    }
 }

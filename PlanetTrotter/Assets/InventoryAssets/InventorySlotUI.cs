@@ -84,6 +84,42 @@ public class InventorySlotUI : MonoBehaviour
                 itemIcon.color = new Color(0.4f, 0.8f, 1f);
                 itemLabel.text = "ICE x" + item.quantity;
                 break;
+
+            case InventoryItemType.Resource3:
+                itemIcon.color = new Color(0.65f, 0.3f, 0.8f);
+                itemLabel.text = "R3 x" + item.quantity;
+                break;
+
+            case InventoryItemType.Nutrient1:
+                itemIcon.color = new Color(0.51f, 0.78f, 0.47f);
+                itemLabel.text = "Nutrient-1";
+                break;
+
+            case InventoryItemType.Nutrient2:
+                itemIcon.color = new Color(0.15f, 0.61f, 0.32f);
+                itemLabel.text = "Nutrient-2";
+                break;
+
+            case InventoryItemType.Omnidrill1:
+                itemIcon.color = new Color(0.66f, 0.66f, 0.66f);
+                itemLabel.text = "Omnidrill-1";
+                break;
+
+            case InventoryItemType.Omnidrill2:
+                itemIcon.color = new Color(0.84f, 0.64f, 0.30f);
+                itemLabel.text = "Omnidrill-2";
+                break;
+
+            case InventoryItemType.HeatTank1:
+                itemIcon.color = new Color(0.81f, 0.32f, 0.32f);
+                itemLabel.text = "HT1 x" + item.quantity;
+                break;
+
+            case InventoryItemType.HeatTank2:
+                itemIcon.color = new Color(0.73f, 0.30f, 0.61f);
+                itemLabel.text = "HT2 x" + item.quantity;
+                break;
+
         }
     }
 

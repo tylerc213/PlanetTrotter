@@ -21,10 +21,17 @@ public class ResourceOne : MonoBehaviour, Interactable
             return;
         }
 
-        suitIntegrity.currentIntegrity -= integrityCost;
-        suitIntegrity.currentIntegrity = Mathf.Clamp(suitIntegrity.currentIntegrity, 0f, suitIntegrity.maxIntegrity);
+        InventorySystem inventorySystem = PlayerStateManager.Instance.GetComponent<InventorySystem>();
 
-        PlayerStateManager.Instance.GetComponent<InventorySystem>().AddItem(InventoryItemType.Resource1, 1);
+        InventoryItem equippedItem = inventorySystem.GetEquippedItem();
+
+        if (equippedItem == null || (equippedItem.itemType != InventoryItemType.Omnidrill1 && equippedItem.itemType != InventoryItemType.Omnidrill2))
+        {
+            suitIntegrity.currentIntegrity -= integrityCost;
+            suitIntegrity.currentIntegrity = Mathf.Clamp(suitIntegrity.currentIntegrity, 0f, suitIntegrity.maxIntegrity);
+        }
+
+        inventorySystem.AddItem(InventoryItemType.Resource1, 1);
 
         PlayerStateManager.Instance.GetComponent<ResourceSpawner>().RemoveResource(gameObject);
 

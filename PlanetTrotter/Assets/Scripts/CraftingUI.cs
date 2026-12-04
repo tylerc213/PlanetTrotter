@@ -86,4 +86,13 @@ public class CraftingUI : MonoBehaviour
             }
         }
     }
+
+    public void CraftSelectedRecipe()
+    {
+        craftingSystem.CraftItem(selectedRecipe);
+
+        RefreshRecipeButtons();
+
+        SelectRecipe(selectedRecipe);
+    }
 }
