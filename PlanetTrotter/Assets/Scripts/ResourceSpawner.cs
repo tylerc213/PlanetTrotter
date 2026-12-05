@@ -8,6 +8,7 @@ public class ResourceSpawner : MonoBehaviour
     public GameObject resource1Prefab;
     public GameObject resource2Prefab;
     public GameObject icePrefab;
+    public GameObject resource3Prefab;
 
     [Header("Resource Counts")]
     public int resource1Count = 15;
@@ -130,9 +131,20 @@ public class ResourceSpawner : MonoBehaviour
         }
     }
 
+    public void RevealResourceThree(GameObject iceObject)
+    {
+        Vector3 position = iceObject.transform.position;
+
+        position.y = resource3Prefab.transform.localScale.y / 2f;
+
+        RemoveResource(iceObject);
+
+        SpawnResource(resource3Prefab, ResourceType.Resource3, position);
+    }
+
     private bool PrefabsAssigned()
     {
-        if (resource1Prefab == null || resource2Prefab == null || icePrefab == null)
+        if (resource1Prefab == null || resource2Prefab == null || icePrefab == null || resource3Prefab == null)
         {
             return false;
         }
@@ -251,6 +263,9 @@ public class ResourceSpawner : MonoBehaviour
 
             case ResourceType.Ice:
                 return icePrefab;
+
+            case ResourceType.Resource3:
+                return resource3Prefab;
 
             default:
                 return null;

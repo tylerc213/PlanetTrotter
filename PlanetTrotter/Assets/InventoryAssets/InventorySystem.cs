@@ -13,6 +13,12 @@ public class InventorySystem : MonoBehaviour
     private InventoryItem equippedItem;
     private InventoryItem equippedNutrient;
 
+    [Header("Nutrient Durability")]
+    public float nutrient1MaxDurability = 120f;
+    public float nutrient2MaxDurability = 300f;
+
+    private float nutrientDurability = 0f;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -174,10 +180,24 @@ public class InventorySystem : MonoBehaviour
         if (itemType == InventoryItemType.None)
         {
             equippedNutrient = null;
+            nutrientDurability = 0f;
             return;
         }
 
         equippedNutrient = new InventoryItem(itemType, 1);
+
+        switch (itemType)
+        {
+            case InventoryItemType.Nutrient1:
+                nutrientDurability = nutrient1MaxDurability;
+                break;
+
+            case InventoryItemType.Nutrient2:
+                nutrientDurability = nutrient2MaxDurability;
+                break;
+        }
+
+        Debug.Log("Equipped " + itemType + " with Durability: " + nutrientDurability);
     }
 
     public int GetItemQuantity(InventoryItemType itemType)
@@ -223,5 +243,39 @@ public class InventorySystem : MonoBehaviour
                 }
             }
         }
+    }
+
+    public float GetNutrientDurability()
+    {
+        return nutrientDurability;
+    }
+
+    public void ConsumeNutrient(float amount)
+    {
+        if (equippedNutrient == null)
+        {
+            return;
+        }
+
+        nutrientDurability -= amount;
+
+        if (nutrientDurability <= 0f)
+        {
+            Debug.Log("Equipped nutrient has been fully consumed");
+            SetEquippedNutrient(InventoryItemType.None);
+        }
+    }
+
+    public void RestoreNutrientDurability(float durability)
+    {
+        if (equippedNutrient == null || durability <= 0f)
+        {
+            SetEquippedNutrient(InventoryItemType.None);
+            return;
+        }
+
+        nutrientDurability = durability;
+
+        Debug.Log("Restored nutrient durability: " + nutrientDurability);
     }
 }

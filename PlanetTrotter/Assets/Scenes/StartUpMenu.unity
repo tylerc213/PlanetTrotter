@@ -1703,6 +1703,8 @@ GameObject:
   - component: {fileID: 2100744470}
   - component: {fileID: 2100744471}
   - component: {fileID: 2100744472}
+  - component: {fileID: 2100744473}
+  - component: {fileID: 2100744474}
   m_Layer: 0
   m_Name: GameSystems
   m_TagString: Untagged
@@ -1729,6 +1731,7 @@ MonoBehaviour:
   savedHealth: 0
   savedSuitIntegrity: 0
   savedTimeOfDay: 0
+  savedHunger: 100
   hasSavedState: 0
   restoreAfterSceneChange: 0
 --- !u!4 &2100744468
@@ -1761,6 +1764,7 @@ MonoBehaviour:
   resource1Prefab: {fileID: 3098867457801516974, guid: 7e4b219ea02d2cd4eaf1357ace9a2f49, type: 3}
   resource2Prefab: {fileID: 3931936845849719116, guid: 9d25fdcf6eb421a448182fbc6d2afe45, type: 3}
   icePrefab: {fileID: 565675468756093712, guid: 7dcb48f5a3a2c7341b940efcb493cb9a, type: 3}
+  resource3Prefab: {fileID: 3931936845849719116, guid: 35729ea97a4dc1245946c88087bea131, type: 3}
   resource1Count: 15
   resource2Count: 10
   iceCount: 20
@@ -1789,6 +1793,10 @@ MonoBehaviour:
   currentTemperature: -20
   daytimeTemperature: -20
   nighttimeTemperature: -60
+  temperatureIncrease: 0
+  temperatureIncreasePerIce: 3
+  oxygenIncreasePerCell: 0.05
+  maximumAtmosphericOxygen: 21
 --- !u!114 &2100744471
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1801,7 +1809,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c2d8114fdaf5ffd41977e50416ce237d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DayNightCycle
-  cycleDurationMinutes: 24
+  cycleDurationMinutes: 4
   timeOfDay: 12
   isDayTime: 0
 --- !u!114 &2100744472
@@ -1816,6 +1824,44 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9bc7365a787bb074781148b07a800964, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::InventorySystem
+  nutrient1MaxDurability: 120
+  nutrient2MaxDurability: 300
+--- !u!114 &2100744473
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2100744466}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1ef3acd8218d9d84ca7ae783a90748f5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SnowstormSystem
+  minimumWaitTime: 30
+  maximumWaitTime: 60
+  minimumDuration: 10
+  maximumDuration: 20
+  isSnowstormActive: 0
+  peakStormTemperatureIncrease: 30
+  stormDisappearanceTemperatureIncrease: 60
+  peakWaitMultiplier: 0.33333334
+  finalWaitMultiplier: 4
+--- !u!114 &2100744474
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2100744466}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5e4af799600eea848aa8022278148c99, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SnowMeltingSystem
+  meltedGroundPrefab: {fileID: 384769548301543388, guid: 28c033677548f1147bde75324f7f6614, type: 3}
+  cellSize: 2
+  groundHeight: 0.01
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

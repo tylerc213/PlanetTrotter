@@ -5,7 +5,7 @@ using UnityEngine;
 
 public enum ResourceType
 {
-    Resource1, Resource2, Ice
+    Resource1, Resource2, Ice, Resource3
 }
 
 [Serializable]
@@ -40,6 +40,7 @@ public class SaveData
     public float health;
     public float suitIntegrity;
     public float timeOfDay;
+    public float hunger = 100f;
 
     public List<ResourceSaveData> resources = new List<ResourceSaveData>();
 
@@ -47,5 +48,14 @@ public class SaveData
 
     public InventoryItemType equippedItem = InventoryItemType.None;
     public InventoryItemType equippedNutrient = InventoryItemType.None;
+    public float nutrientDurability;
+
+    public float temperatureIncrease = 0f;
+    public float atmosphericOxygen = 0f;
+
+    public bool snowstormActive = false;
+    public float stormTimer = 0f;
+
+    public List<Vector2Int> meltedCells = new List<Vector2Int>();
 }
 
