@@ -3,27 +3,22 @@ using UnityEngine;
 public class CraftingSystem : MonoBehaviour
 {
 
+    // Stores all crafting recipes configured using the inspector
+    // Basically, a list of item types and their destinations
     public CraftingRecipe[] recipes;
 
+    // Stores a reference to the player's inventory for crafting access
     private InventorySystem inventorySystem;
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        
-    }
-
+    // Initialize the inventory instance
     void Awake()
     {
         inventorySystem = PlayerStateManager.Instance.GetComponent<InventorySystem>();
     }
 
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
-
+    // Returns how much of a given crafting material the player possesses in their inventory
+    // Special checks are needed for Omnidrill2 to craft Omnidrill2 add-on
+    // This is because it is a equipped item, so GetItemQuantity cannot search through it
     public int GetMaterialQuantity(InventoryItemType itemType)
     {
         if (itemType == InventoryItemType.Omnidrill2)
@@ -41,6 +36,7 @@ public class CraftingSystem : MonoBehaviour
         return inventorySystem.GetItemQuantity(itemType);
     }
 
+    // Find out if the player has enough of the required materials to craft a given recipe
     public bool CanCraft(int recipeIndex)
     {
         CraftingRecipe recipe = recipes[recipeIndex];
@@ -56,6 +52,8 @@ public class CraftingSystem : MonoBehaviour
         return true;
     }
 
+    // If the player has enough to create a recipe, remove each instance of that required material
+    // Create an exception for Omnidrill2 as it uses an add-on
     public void ConsumeMaterials(int recipeIndex)
     {
         if (!CanCraft(recipeIndex))
@@ -76,6 +74,7 @@ public class CraftingSystem : MonoBehaviour
         }
     }
 
+    // Set the item in the player's inventory where it belongs
     public void CraftItem(int recipeIndex)
     {
         if (!CanCraft(recipeIndex))
@@ -101,12 +100,6 @@ public class CraftingSystem : MonoBehaviour
                 ConsumeMaterials(recipeIndex);
                 inventorySystem.SetEquippedNutrient(recipe.itemType);
                 break;
-
-            case CraftingDestination.AutomaticUpgrade:
-                Debug.Log("Automatic upgrades not yet implemented");
-                return;
         }
-
-        Debug.Log("Successfully crafted " + recipe.itemName);
     }
 }

@@ -2,18 +2,7 @@ using UnityEngine;
 
 public class OxygenRefillZone : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
-
+    // Set isInBase based on if the player enters or exits the base hitbox
     private void OnTriggerEnter(Collider other)
     {
         OxygenSystem oxygen = other.GetComponent<OxygenSystem>();
@@ -21,7 +10,6 @@ public class OxygenRefillZone : MonoBehaviour
         if (oxygen != null)
         {
             oxygen.isInBase = true;
-            Debug.Log("Entered base");
         }
     }
 
@@ -32,7 +20,6 @@ public class OxygenRefillZone : MonoBehaviour
         if (oxygen != null)
         {
             oxygen.isInBase = false;
-            Debug.Log("Left base");
         }
     }
 }

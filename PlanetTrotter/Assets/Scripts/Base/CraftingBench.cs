@@ -3,22 +3,9 @@ using UnityEngine.SceneManagement;
 
 public class CraftingBench : MonoBehaviour, Interactable
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
-
+    // Go to crafting scene upon hitting spacebar
     public void Interact()
     {
-        Debug.Log("Transition to crafting");
-
         PlayerStateManager.Instance.SavePlayerState();
 
         SceneManager.LoadScene(sceneName: "Crafting");

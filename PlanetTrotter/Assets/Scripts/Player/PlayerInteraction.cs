@@ -4,44 +4,38 @@ using UnityEngine.InputSystem;
 public class PlayerInteraction : MonoBehaviour
 {
 
+    // Distance required for interaction
     public float interactionDistance = 3f;
 
+    // References the closest object that extends the interactable interface
     private Interactable currentInteractable;
-
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        
-    }
 
     // Update is called once per frame
     void Update()
     {
+
+        // Find the nearest interactable object
+        // Will update currentInteractable
         FindInteractable();
 
+        // Interact with the nearby interactable object if space is pressed
         if (Keyboard.current == null)
         {
             return;
         }
-
         if (Keyboard.current.spaceKey.wasPressedThisFrame)
         {
-
-            Debug.Log("Space Key Pressed");
-
             if (currentInteractable != null)
             {
-                Debug.Log("Interactable Found!");
-
                 currentInteractable.Interact();
-            }
-            else
-            {
-                Debug.Log("No Interactable Found");
             }
         }
     }
 
+    // Use function to return an array of colliders within a specific sphere
+    // Set closest distance to max distance
+    // Sort through each found object and find the closest
+    // Ignore objects that aren't interactable
     void FindInteractable()
     {
         Collider[] nearbyObjects = Physics.OverlapSphere(transform.position, interactionDistance);

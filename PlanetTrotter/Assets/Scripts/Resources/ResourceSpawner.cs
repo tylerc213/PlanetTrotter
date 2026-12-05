@@ -4,54 +4,53 @@ using UnityEngine;
 public class ResourceSpawner : MonoBehaviour
 {
 
+    // Take in resource prefabs
     [Header("Resource Prefabs")]
     public GameObject resource1Prefab;
     public GameObject resource2Prefab;
     public GameObject icePrefab;
     public GameObject resource3Prefab;
 
+    // Take in resource counts to randomly generate at a new game
     [Header("Resource Counts")]
     public int resource1Count = 15;
     public int resource2Count = 10;
     public int iceCount = 20;
 
+    // Find min and max radii for the resources to spawn at
     [Header("Resource Spawn Distance")]
     public float resource1MinRadius = 10f;
     public float resource1MaxRadius = 45f;
     public float resource2MinRadius = 50f;
     public float resource2MaxRadius = 90f;
+
+    // Define distance for resources to be from the edge, and how far the edges are
     public float mapHalfSize = 100f;
     public float edgePadding = 3f;
 
+    // Establish parameters to prevent prefabs from instantiating inside the base
     public Vector3 basePosition = new Vector3(15f, 0f, 0f);
     public float baseExclusionHalfWidth = 9f;
 
+    // Establish parameters to prevent prefabs from spawning within each other
     public float minimumResourceDistance = 3f;
 
+    // Define a type of spawned resources and their types
     private class SpawnedResource
     {
         public GameObject resourceObject;
         public ResourceType resourceType;
     }
 
+    // Create a list for saving resources and their positions
     private List<SpawnedResource> spawnedResources = new List<SpawnedResource>();
-
     private List<Vector3> spawnedPositions = new List<Vector3>();
 
+    // References the location for a resource
     private Transform resourceContainer;
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
-
+    // Verifies 4 resources have been assigned
+    // Clears existing resources, creates a parent position gameobject, and generates resources
     public void GenerateNewResources()
     {
         if (!PrefabsAssigned())
@@ -68,6 +67,7 @@ public class ResourceSpawner : MonoBehaviour
 
     }
 
+    // Receive a list of the resource save data (including type and position) for all current resources
     public List<ResourceSaveData> GetRemainingResources()
     {
         List<ResourceSaveData> remainingResources = new List<ResourceSaveData>();
@@ -90,6 +90,7 @@ public class ResourceSpawner : MonoBehaviour
         return remainingResources;
     }
 
+    // Clear resources and create a parent gameobject before instantiating each existing prefab in a loop
     public void RestoreResources(List<ResourceSaveData> savedResources)
     {
         ClearResources();
@@ -114,6 +115,7 @@ public class ResourceSpawner : MonoBehaviour
         }
     }
 
+    // Remove the last added instance of a given resource
     public void RemoveResource(GameObject resourceObject)
     {
         for (int i = spawnedResources.Count - 1; i >= 0; i--)
@@ -131,6 +133,7 @@ public class ResourceSpawner : MonoBehaviour
         }
     }
 
+    // Preserve the coordinates of the ice object and spawn in reosurce-3 once it is mined
     public void RevealResourceThree(GameObject iceObject)
     {
         Vector3 position = iceObject.transform.position;
@@ -142,6 +145,7 @@ public class ResourceSpawner : MonoBehaviour
         SpawnResource(resource3Prefab, ResourceType.Resource3, position);
     }
 
+    // Checks whether all 4 prefabs have been assigned properly
     private bool PrefabsAssigned()
     {
         if (resource1Prefab == null || resource2Prefab == null || icePrefab == null || resource3Prefab == null)
@@ -152,6 +156,7 @@ public class ResourceSpawner : MonoBehaviour
         return true;
     }
 
+    // Create a new parent gameobject for the spawned resources
     private void CreateResourceContainer()
     {
         GameObject container = new GameObject("GeneratedResources");
@@ -163,12 +168,13 @@ public class ResourceSpawner : MonoBehaviour
 
     }
 
+    // External call to ClearResources()
     public void ClearGeneratedResources()
     {
         ClearResources();
     }
 
-
+    // Destroys the parent container to remove all spawned resources, and then clears the lists
     private void ClearResources()
     {
         if (resourceContainer != null)
@@ -181,12 +187,14 @@ public class ResourceSpawner : MonoBehaviour
         resourceContainer = null;
     }
 
+    // Randomly generate a certain amount of the given resource type between two distance parameters
     private void SpawnRadialResources(GameObject prefab, ResourceType resourceType, int count, float minRadius, float maxRadius)
     {
         int spawned = 0;
         int attempts = 0;
         int maxAttempts = count * 50;
 
+        // Find a random angle and radius in the circle and spawn the resource if the position is valid
         while (spawned < count && attempts < maxAttempts)
         {
             attempts++;
@@ -194,6 +202,7 @@ public class ResourceSpawner : MonoBehaviour
 
             float radius = Mathf.Sqrt(Random.Range(minRadius * minRadius, maxRadius * maxRadius));
 
+            // Convert polar coordinates to cartesian
             float x = basePosition.x + Mathf.Cos(angle) * radius;
             float z = basePosition.z + Mathf.Sin(angle) * radius;
 
@@ -210,6 +219,7 @@ public class ResourceSpawner : MonoBehaviour
 
     }
 
+    // Can spawn anywhere with random coordinates
     private void SpawnRandomIce()
     {
         int spawned = 0;
@@ -236,6 +246,7 @@ public class ResourceSpawner : MonoBehaviour
 
     }
 
+    // Instantiate the resource and add it to the instantiated list
     private void SpawnResource(GameObject prefab, ResourceType resourceType, Vector3 position)
     {
         GameObject resourceObject = Instantiate(prefab, position, Quaternion.identity, resourceContainer);
@@ -251,6 +262,7 @@ public class ResourceSpawner : MonoBehaviour
 
     }
 
+    // Converts a provided resource type into a corresponding prefab type
     private GameObject GetPrefab(ResourceType resourceType)
     {
         switch(resourceType)
@@ -272,6 +284,7 @@ public class ResourceSpawner : MonoBehaviour
         }
     }
 
+    // Reject positions outside of padded map boundaries, outside of the base, and checks the distance from the selected position to every instantiated position
     private bool IsValidPosition(Vector3 position)
     {
         if (position.x < -mapHalfSize + edgePadding || position.x > mapHalfSize - edgePadding || position.z < -mapHalfSize + edgePadding || position.z > mapHalfSize - edgePadding)

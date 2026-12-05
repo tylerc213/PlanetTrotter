@@ -2,20 +2,8 @@ using UnityEngine;
 
 public class MonitoringStation : MonoBehaviour, Interactable
 {
-
+    // Instantiate object and set it active upon space bar within interact range
     public GameObject monitoringPanel;
-
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
 
     public void Interact()
     {

@@ -1,17 +1,24 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 
+// Automatically adds a rigidbody
 [RequireComponent(typeof(Rigidbody))]
+
 public class PlayerMovement : MonoBehaviour
 {
 
+    // Horizontal move speed
     public float movespeed = 5f;
 
+    // Used for movement
     private Rigidbody rb;
     private Vector3 movement;
+
+    // Levi-Defined
     public Transform playerSprite;
     public float rotateSpeed = 720f;
 
+    // Levi-Implemented
     void Rotate()
     {
         Vector3 direction = new Vector3(movement.x, 0f, movement.z);
@@ -24,18 +31,15 @@ public class PlayerMovement : MonoBehaviour
         }
     }
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        
-    }
-
+    // Initialize rb
     void Awake()
     {
         rb = GetComponent<Rigidbody>();
     }
 
     // Update is called once per frame
+    // Set movement.x and movement.z based on input presses per frame
+    // Basically, get normalized direction
     void Update()
     {
         movement = Vector3.zero;
@@ -70,6 +74,7 @@ public class PlayerMovement : MonoBehaviour
         Rotate();
     }
 
+    // Adjust the player's linear velocity regularly based on key inputs and movement speed
     void FixedUpdate()
     {
         rb.linearVelocity = new Vector3(movement.x * movespeed, 0f, movement.z * movespeed);

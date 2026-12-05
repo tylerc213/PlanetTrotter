@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class SuitRepairStation : MonoBehaviour, Interactable
 {
-
+    // Initialize suit integrity
     private SuitIntegrity suitIntegrity;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -11,12 +11,7 @@ public class SuitRepairStation : MonoBehaviour, Interactable
         suitIntegrity = FindAnyObjectByType<SuitIntegrity>();
     }
 
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
-
+    // Repair suit integrity to max upon interact
     public void Interact()
     {
         if (suitIntegrity == null)
