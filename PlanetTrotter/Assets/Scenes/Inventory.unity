@@ -10224,6 +10224,7 @@ GameObject:
   - component: {fileID: 1743547594}
   - component: {fileID: 1743547595}
   - component: {fileID: 1743547597}
+  - component: {fileID: 1743547598}
   m_Layer: 0
   m_Name: InventorySceneManager
   m_TagString: Untagged
@@ -10298,6 +10299,21 @@ MonoBehaviour:
   - {fileID: 331853523}
   equippedItemSlot: {fileID: 1420898167}
   nutrientSlot: {fileID: 1054477195}
+--- !u!114 &1743547598
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1743547593}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2af7d73e61004744b81fafd9e579f941, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::InventoryAttributeUI
+  integrityFill: {fileID: 1084683538}
+  oxygenFill: {fileID: 489737523}
+  nutrientFill: {fileID: 147295586}
 --- !u!1 &1764246370
 GameObject:
   m_ObjectHideFlags: 0

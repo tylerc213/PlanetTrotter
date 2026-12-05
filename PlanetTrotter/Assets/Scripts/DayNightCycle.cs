@@ -4,7 +4,7 @@ public class DayNightCycle : MonoBehaviour
 {
 
     [Header("Time Settings")]
-    public float cycleDurationMinutes = 24f;
+    public float cycleDurationMinutes = 4f;
     public float timeOfDay = 12f;
     public bool isDayTime;
 
@@ -45,6 +45,6 @@ public class DayNightCycle : MonoBehaviour
     {
         float daylight = 0.5f + 0.5f * Mathf.Cos((timeOfDay - 12f) * Mathf.PI / 12f);
 
-        worldEnvironment.currentTemperature = Mathf.Lerp(worldEnvironment.nighttimeTemperature, worldEnvironment.daytimeTemperature, daylight);
+        worldEnvironment.currentTemperature = Mathf.Lerp(worldEnvironment.nighttimeTemperature, worldEnvironment.daytimeTemperature, daylight) + worldEnvironment.temperatureIncrease;
     }
 }
