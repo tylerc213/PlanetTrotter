@@ -9,6 +9,20 @@ public class PlayerMovement : MonoBehaviour
 
     private Rigidbody rb;
     private Vector3 movement;
+    public Transform playerSprite;
+    public float rotateSpeed = 720f;
+
+    void Rotate()
+    {
+        Vector3 direction = new Vector3(movement.x, 0f, movement.z);
+
+        if(direction.sqrMagnitude > 0.01f)
+        {
+            Quaternion targetRotation = Quaternion.LookRotation(direction);
+            
+            playerSprite.rotation = Quaternion.RotateTowards(playerSprite.rotation, targetRotation, rotateSpeed * Time.deltaTime);
+        }
+    }
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -52,6 +66,8 @@ public class PlayerMovement : MonoBehaviour
         }
 
         movement = movement.normalized;
+
+        Rotate();
     }
 
     void FixedUpdate()
@@ -59,3 +75,4 @@ public class PlayerMovement : MonoBehaviour
         rb.linearVelocity = new Vector3(movement.x * movespeed, 0f, movement.z * movespeed);
     }
 }
+
