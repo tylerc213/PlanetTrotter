@@ -120,6 +120,21 @@ public class InventorySlotUI : MonoBehaviour
                 itemLabel.text = "HT2 x" + item.quantity;
                 break;
 
+            case InventoryItemType.OxygenTank1:
+                itemIcon.color = new Color(0.35f, 0.61f, 0.83f);
+                itemLabel.text = "OT1 x" + item.quantity;
+                break;
+
+            case InventoryItemType.OxygenTank2:
+                itemIcon.color = new Color(0.27f, 0.35f, 0.80f);
+                itemLabel.text = "OT2 x" + item.quantity;
+                break;
+
+            case InventoryItemType.HeatDrill1:
+                itemIcon.color = new Color(0.90f, 0.49f, 0.22f);
+                itemLabel.text = "HDI x" + item.quantity;
+                break;
+
         }
     }
 

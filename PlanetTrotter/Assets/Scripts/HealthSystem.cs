@@ -9,9 +9,13 @@ public class HealthSystem : MonoBehaviour
 
     public float damageRate = 10f;
 
+    public float starvationDamageRate = 5f;
+
     private OxygenSystem oxygenSystem;
     private SuitIntegrity suitIntegrity;
     private Rigidbody rb;
+    private NutrientSystem nutrientSystem;
+    private WorldEnvironment worldEnvironment;
 
     private bool isDead = false;
 
@@ -21,24 +25,29 @@ public class HealthSystem : MonoBehaviour
         oxygenSystem = GetComponent<OxygenSystem>();
         suitIntegrity = GetComponent<SuitIntegrity>();
         rb = GetComponent<Rigidbody>();
+        nutrientSystem = GetComponent<NutrientSystem>();
+        worldEnvironment = PlayerStateManager.Instance.GetComponent<WorldEnvironment>();
     }
 
     // Update is called once per frame
     void Update()
     {
-        if (isDead || oxygenSystem == null || suitIntegrity == null)
+        if (isDead || oxygenSystem == null || suitIntegrity == null || nutrientSystem == null)
         {
             return;
         }
 
-        if (oxygenSystem.isInBase)
+        if (!oxygenSystem.isInBase)
         {
-            return;
+            if ((oxygenSystem.currentOxygen <= 0f && worldEnvironment.atmosphericOxygen < worldEnvironment.maximumAtmosphericOxygen) || suitIntegrity.currentIntegrity <= 0f)
+            {
+                currentHealth -= damageRate * Time.deltaTime;
+            }
         }
 
-        if (oxygenSystem.currentOxygen <= 0f || suitIntegrity.currentIntegrity <= 0f)
+        if (nutrientSystem.currentHunger <= 0f)
         {
-            currentHealth -= damageRate * Time.deltaTime;
+            currentHealth -= starvationDamageRate * Time.deltaTime;
         }
 
         currentHealth = Mathf.Clamp(currentHealth, 0f, maxHealth);
@@ -64,6 +73,10 @@ public class HealthSystem : MonoBehaviour
         currentHealth = maxHealth;
         oxygenSystem.currentOxygen = oxygenSystem.maxOxygen;
         suitIntegrity.currentIntegrity = suitIntegrity.maxIntegrity;
+
+        nutrientSystem.currentHunger = nutrientSystem.maxHunger;
+
+        PlayerStateManager.Instance.GetComponent<InventorySystem>().SetEquippedNutrient(InventoryItemType.None);
 
         oxygenSystem.isInBase = true;
 

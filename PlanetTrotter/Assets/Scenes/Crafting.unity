@@ -1525,7 +1525,7 @@ MonoBehaviour:
     requiredMaterials:
     - itemType: 1
       quantity: 1
-    destination: 3
+    destination: 0
   - itemType: 6
     itemName: Nutrient Base II
     description: An improved nutrient supply with a reduced rate of nutrient consumption.
@@ -1551,7 +1551,7 @@ MonoBehaviour:
       quantity: 1
     - itemType: 8
       quantity: 1
-    destination: 3
+    destination: 0
   - itemType: 12
     itemName: Heat Tank I
     description: Prevents suit integrity damage from cold temperatures and reduces damage from snowstorms.
@@ -1569,7 +1569,7 @@ MonoBehaviour:
     requiredMaterials:
     - itemType: 4
       quantity: 1
-    destination: 3
+    destination: 0
   - itemType: 13
     itemName: Heat Tank II
     description: Prevents snowstorm damage and melts snow as the player walks, increasing atmospheric oxygen.

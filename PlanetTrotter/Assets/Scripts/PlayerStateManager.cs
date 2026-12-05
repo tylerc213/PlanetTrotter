@@ -17,6 +17,7 @@ public class PlayerStateManager : MonoBehaviour
     public float savedHealth;
     public float savedSuitIntegrity;
     public float savedTimeOfDay;
+    public float savedHunger = 100f;
 
     public bool hasSavedState = false;
 
@@ -87,6 +88,7 @@ public class PlayerStateManager : MonoBehaviour
         HealthSystem health = FindAnyObjectByType<HealthSystem>();
         SuitIntegrity integrity = FindAnyObjectByType<SuitIntegrity>();
         DayNightCycle dayNight = FindAnyObjectByType<DayNightCycle>();
+        NutrientSystem nutrients = FindAnyObjectByType<NutrientSystem>();
 
         if (health != null)
         {
@@ -101,6 +103,11 @@ public class PlayerStateManager : MonoBehaviour
         if (dayNight != null)
         {
             savedTimeOfDay = dayNight.timeOfDay;
+        }
+
+        if (nutrients != null)
+        {
+            savedHunger = nutrients.currentHunger;
         }
 
         hasSavedState = true;
@@ -153,6 +160,7 @@ public class PlayerStateManager : MonoBehaviour
         HealthSystem health = FindAnyObjectByType<HealthSystem>();
         SuitIntegrity integrity = FindAnyObjectByType<SuitIntegrity>();
         DayNightCycle dayNight = FindAnyObjectByType<DayNightCycle>();
+        NutrientSystem nutrients = FindAnyObjectByType<NutrientSystem>();
 
         if (health != null)
         {
@@ -167,6 +175,11 @@ public class PlayerStateManager : MonoBehaviour
         if (dayNight != null)
         {
             dayNight.timeOfDay = savedTimeOfDay;
+        }
+
+        if (nutrients != null)
+        {
+            nutrients.currentHunger = savedHunger;
         }
 
         Debug.Log("Restored");
@@ -195,6 +208,7 @@ public class PlayerStateManager : MonoBehaviour
         data.health = savedHealth;
         data.suitIntegrity = savedSuitIntegrity;
         data.timeOfDay = savedTimeOfDay;
+        data.hunger = savedHunger;
 
         InventorySystem inventorySystem = GetComponent<InventorySystem>();
 
@@ -211,6 +225,7 @@ public class PlayerStateManager : MonoBehaviour
         if (equippedNutrient != null)
         {
             data.equippedNutrient = equippedNutrient.itemType;
+            data.nutrientDurability = inventorySystem.GetNutrientDurability();
         }
 
         ResourceSpawner resourceSpawner = FindAnyObjectByType<ResourceSpawner>();
@@ -223,6 +238,20 @@ public class PlayerStateManager : MonoBehaviour
         {
             return false;
         }
+
+        WorldEnvironment worldEnvironment = GetComponent<WorldEnvironment>();
+
+        data.temperatureIncrease = worldEnvironment.temperatureIncrease;
+        data.atmosphericOxygen = worldEnvironment.atmosphericOxygen;
+
+        SnowstormSystem snowstormSystem = GetComponent<SnowstormSystem>();
+
+        data.snowstormActive = snowstormSystem.isSnowstormActive;
+        data.stormTimer = snowstormSystem.GetStormTimer();
+
+        SnowMeltingSystem snowMeltingSystem = GetComponent<SnowMeltingSystem>();
+
+        data.meltedCells = snowMeltingSystem.GetMeltedCells();
 
         return SaveFileSystem.Save(slot, data);
     }
@@ -291,6 +320,14 @@ public class PlayerStateManager : MonoBehaviour
         hasSavedState = false;
 
         GetComponent<InventorySystem>().ResetInventory();
+
+        GetComponent<SnowstormSystem>().ResetSnowstorm();
+
+        GetComponent<WorldEnvironment>().temperatureIncrease = 0f;
+
+        GetComponent<SnowMeltingSystem>().ResetMeltedGround();
+
+        GetComponent<WorldEnvironment>().atmosphericOxygen = 0f;
     }
 
     private IEnumerator RestoreAfterSceneStart()
@@ -305,6 +342,7 @@ public class PlayerStateManager : MonoBehaviour
         savedHealth = pendingLoad.health;
         savedSuitIntegrity = pendingLoad.suitIntegrity;
         savedTimeOfDay = pendingLoad.timeOfDay;
+        savedHunger = pendingLoad.hunger;
 
         hasSavedState = true;
 
@@ -317,12 +355,35 @@ public class PlayerStateManager : MonoBehaviour
         inventorySystem.SetEquippedItem(pendingLoad.equippedItem);
         inventorySystem.SetEquippedNutrient(pendingLoad.equippedNutrient);
 
+        inventorySystem.RestoreNutrientDurability(pendingLoad.nutrientDurability);
+
         ResourceSpawner resourceSpawner = FindAnyObjectByType<ResourceSpawner>();
 
         if (resourceSpawner != null)
         {
             resourceSpawner.RestoreResources(pendingLoad.resources);
         }
+
+        WorldEnvironment worldEnvironment = GetComponent<WorldEnvironment>();
+
+        worldEnvironment.temperatureIncrease = pendingLoad.temperatureIncrease;
+
+        worldEnvironment.atmosphericOxygen = pendingLoad.atmosphericOxygen;
+
+        SnowstormSystem snowstormSystem = GetComponent<SnowstormSystem>();
+
+        if (pendingLoad.stormTimer > 0f)
+        {
+            snowstormSystem.RestoreSnowstorm(pendingLoad.snowstormActive, pendingLoad.stormTimer);
+        }
+        else
+        {
+            snowstormSystem.ResetSnowstorm();
+        }
+
+        SnowMeltingSystem snowMeltingSystem = GetComponent<SnowMeltingSystem>();
+
+        snowMeltingSystem.RestoreMeltedCells(pendingLoad.meltedCells);
 
         pendingLoad = null;
         Time.timeScale = 1f;
